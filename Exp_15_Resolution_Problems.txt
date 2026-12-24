@@ -1,0 +1,46 @@
+Name - Poonam Rathia
+ERP Id- RU-25-10973
+Unit -3
+
+EXPERIMENT 15: Resolution Problems (Theory)
+
+AIM
+Understand unification and the resolution principle in First Order Logic (FOL).
+
+CONCEPT
+1. A literal is an atomic proposition or its negation.
+2. A clause is a disjunction of literals.
+3. Unification finds substitutions that make two expressions identical.
+4. Resolution combines two clauses containing complementary literals.
+5. To prove a goal by refutation, add the negation of the goal and derive the empty clause (contradiction).
+
+WORKED EXAMPLE
+Knowledge:
+  Rule 1: All humans are mortal.       Human(x) -> Mortal(x)
+  Fact 1: Socrates is human.            Human(Socrates)
+Goal: Socrates is mortal.               Mortal(Socrates)
+
+Convert to clause form (CNF):
+  C1: NOT Human(x) OR Mortal(x)
+  C2: Human(Socrates)
+Negated goal:
+  C3: NOT Mortal(Socrates)
+
+Resolution steps:
+  Resolve C1 and C2 using substitution {x = Socrates}:
+  C4: Mortal(Socrates)
+  Resolve C4 and C3:
+  Empty clause (□), a contradiction.
+Therefore Mortal(Socrates) is proved.
+
+UNIFICATION EXAMPLE
+  Knows(John, x) and Knows(John, Mary)
+  Most general unifier (MGU): {x = Mary}
+
+PRACTICE
+1. Convert: Every student studies. Poonam is a student. Prove Poonam studies.
+2. Find the MGU of Likes(x, mango) and Likes(Anu, y).
+3. Explain why deriving the empty clause proves the original goal.
+
+NOTE
+This experiment is theoretical in the supplied practical list (Language: Prolog). The worked derivation above is the complete resolution demonstration; it is not presented as an executable Prolog program.
